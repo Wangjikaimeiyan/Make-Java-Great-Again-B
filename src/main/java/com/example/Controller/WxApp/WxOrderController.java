@@ -2,6 +2,7 @@ package com.example.Controller.WxApp;
 
 import com.example.Pojo.OrderSubmitDTO;
 import com.example.Pojo.Result;
+import com.example.Service.Manage.StatueService;
 import com.example.Service.WxApp.WxOrder;
 import com.example.Utils.JwtUtils;
 import io.jsonwebtoken.Claims;
@@ -22,13 +23,19 @@ import org.springframework.web.bind.annotation.RestController;
 public class WxOrderController {
     @Autowired
     private WxOrder wxOrder;
-
+    @Autowired
+    private StatueService statueService;
 
 //    下单逻辑
     @PostMapping("/Order")
 //    public Result order(String openid, String remark, Map<Integer, Integer> dishidCounts){
     public Result order(@RequestBody OrderSubmitDTO dto, HttpServletRequest  request){
         log.info("下单");
+//        校验店铺营业状态
+        Integer shopstatue =  statueService.getShopStatue();
+        if (shopstatue == null || shopstatue != 1){
+            return Result.error("店铺已打烊");
+        }
         if (dto.getRemark() == null || dto.getRemark().isEmpty()){
             dto.setRemark("无");
         }
