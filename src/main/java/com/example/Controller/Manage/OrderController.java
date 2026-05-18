@@ -27,4 +27,12 @@ public class OrderController {
         List<DishesSales> dishesSales = orderService.allSales();
         return Result.success(dishesSales);
     }
+
+//    查询未支付订单
+    @GetMapping("/allNotPay")
+    @Operation(summary = "查询所有未支付订单")
+    public Result allNotPay(){
+        log.info("查询所有未支付订单");
+        return Result.success(orderService.allNotPay());
+    }
 }

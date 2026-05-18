@@ -4,8 +4,7 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.example.Mapper.Manage.OrderMapper">
 
-
-       <select id="allSales" resultType="com.example.Pojo.DishesSales">
+    <select id="allSales" resultType="com.example.Pojo.DishesSales">
         SELECT d.name, ds.sale_count as sales
         FROM dish_sale ds
         JOIN dish d ON ds.dish_id = d.id
@@ -13,4 +12,50 @@
         LIMIT 10
     </select>
 
+    <!-- 订单+用户+菜品的一次性联查结果映射 -->
+    <resultMap id="MangerOrderResultMap" type="com.example.Pojo.MangerOrderDto">
+        <id column="order_id" property="orderId"/>
+        <result column="create_time" property="orderTime"/>
+        <result column="pay_time" property="payTime"/>
+        <result column="status" property="Status"/>
+        <result column="remark" property="remark"/>
+        <result column="user_id" property="userId"/>
+        <result column="user_url" property="UserUrl"/>
+        <result column="nick_name" property="NickName"/>
+        <result column="total_price" property="totalPrice"/>
+        <collection property="dishesDtos" ofType="com.example.Pojo.OrderDishesDto">
+            <result column="dish_name" property="DishName"/>
+            <result column="num" property="DishNum"/>
+            <result column="dish_img" property="Url"/>
+        </collection>
+    </resultMap>
+
+    <!-- 查询所有未支付订单(status=0) -->
+    <select id="allNotPay" resultMap="MangerOrderResultMap">
+        SELECT
+        o.order_id,
+        o.create_time,
+        o.pay_time,
+        o.status,
+        o.remark,
+        o.user_id,
+        o.all_price AS total_price,
+        u.url AS user_url,
+        u.nick_name,
+        od.dish_name,
+        od.num,
+        od.dish_img
+        FROM orders o
+        LEFT JOIN wx_user u ON o.user_id = u.openid
+        LEFT JOIN order_details od ON o.order_id = od.order_id
+        WHERE o.status = 0
+        ORDER BY o.create_time DESC
+    </select>
+
 </mapper>
+
+
+
+
+
+
