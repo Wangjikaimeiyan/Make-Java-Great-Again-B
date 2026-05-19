@@ -35,4 +35,13 @@ public class OrderController {
         log.info("查询所有未支付订单");
         return Result.success(orderService.allNotPay());
     }
+
+//    /allNotFinish
+//    获取所有未接单
+    @GetMapping("/allNotFinish")
+    @Operation(summary = "获取所有未接单")
+    public Result allNotFinish(){
+        log.info("获取所有未接单");
+        return Result.success(orderService.allNotFinish());
+    }
 }

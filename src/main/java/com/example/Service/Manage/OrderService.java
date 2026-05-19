@@ -10,4 +10,6 @@ public interface OrderService {
     List<DishesSales> allSales();
 
     List<MangerOrderDto> allNotPay();
+
+    List<MangerOrderDto> allNotFinish();
 }

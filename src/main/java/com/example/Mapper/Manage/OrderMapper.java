@@ -12,5 +12,9 @@ public interface OrderMapper {
 //    查询所有销量，只查询前10条
     List<DishesSales> allSales();
 
+//    获取所有未支付订单
     List<MangerOrderDto> allNotPay();
+
+//    获取所有未接单
+    List<MangerOrderDto> allNotFinish();
 }

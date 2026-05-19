@@ -30,4 +30,11 @@ public class OrderServiceImpl implements OrderService {
         List<MangerOrderDto> mangerOrderDtos = orderMapper.allNotPay();
         return mangerOrderDtos;
     }
+
+//    获取所有未接单
+    @Override
+    public List<MangerOrderDto> allNotFinish() {
+        log.info("获取所有未接单");
+        return orderMapper.allNotFinish();
+    }
 }
