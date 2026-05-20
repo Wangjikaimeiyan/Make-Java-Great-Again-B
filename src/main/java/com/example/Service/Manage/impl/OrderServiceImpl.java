@@ -3,7 +3,10 @@ package com.example.Service.Manage.impl;
 import com.example.Mapper.Manage.OrderMapper;
 import com.example.Pojo.DishesSales;
 import com.example.Pojo.MangerOrderDto;
+import com.example.Pojo.PageResultDTO;
 import com.example.Service.Manage.OrderService;
+import com.github.pagehelper.Page;
+import com.github.pagehelper.PageHelper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -25,16 +28,56 @@ public class OrderServiceImpl implements OrderService {
 
 //    查询所有未支付订单
     @Override
-    public List<MangerOrderDto> allNotPay() {
+    public PageResultDTO<MangerOrderDto> allNotPay(Integer pageNum, Integer pageSize) {
         log.info("Service查询所有未支付订单");
-        List<MangerOrderDto> mangerOrderDtos = orderMapper.allNotPay();
-        return mangerOrderDtos;
+//        分叉插件
+        PageHelper.startPage(pageNum, pageSize);/* 分页插件 */
+        List<MangerOrderDto> temp = orderMapper.allNotPay();
+
+        Page<MangerOrderDto> p = (Page<MangerOrderDto>) temp;
+
+        PageResultDTO<MangerOrderDto> pageResultDTO = new PageResultDTO<>(
+                p.getTotal(),
+                p.getResult()
+        );
+//        查询订单的菜品
+        for (MangerOrderDto mangerOrderDto : pageResultDTO.getRows()) {
+            mangerOrderDto.setDishesDtos(orderMapper.selectDishesByOrderIds(mangerOrderDto.getOrderId()));
+        }
+        return pageResultDTO;
     }
 
 //    获取所有未接单
     @Override
-    public List<MangerOrderDto> allNotFinish() {
+    public PageResultDTO<MangerOrderDto> allNotFinish(Integer pageNum, Integer pageSize) {
         log.info("获取所有未接单");
-        return orderMapper.allNotFinish();
+//        分页插件
+        PageHelper.startPage(pageNum, pageSize);
+        List<MangerOrderDto> temp = orderMapper.allNotFinish();
+
+        Page<MangerOrderDto> p = (Page<MangerOrderDto>) temp;
+        PageResultDTO<MangerOrderDto> pageResultDTO = new PageResultDTO<>(
+            p.getTotal(),
+            p.getResult()
+        );
+//        return orderMapper.allNotFinish();
+        for (MangerOrderDto mangerOrderDto : pageResultDTO.getRows()) {
+            mangerOrderDto.setDishesDtos(orderMapper.selectDishesByOrderIds(mangerOrderDto.getOrderId()));
+        }
+        return pageResultDTO;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+

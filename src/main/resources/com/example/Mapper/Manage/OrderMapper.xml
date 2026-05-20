@@ -13,17 +13,17 @@
             o.user_id,
             o.all_price AS total_price,
             u.url AS user_url,
-            u.nick_name,
-            od.dish_name,
-            od.num,
-            od.dish_img
+            u.nick_name
+#             od.dish_name,
+#             od.num,
+#             od.dish_img
         FROM orders o
                  LEFT JOIN wx_user u ON o.user_id = u.openid
-                 LEFT JOIN order_details od ON o.order_id = od.order_id
+#                  LEFT JOIN order_details od ON o.order_id = od.order_id
         WHERE o.status = 1
-        ORDER BY o.create_time DESC,        -- 1. 订单按时间倒序
-                 o.order_id,                -- 2. 保证同一订单的行连续（防时间相同错乱）
-                 od.num DESC                -- 3. 订单内菜品按数量降序
+        ORDER BY o.create_time DESC        -- 1. 订单按时间倒序
+#                  o.order_id,                -- 2. 保证同一订单的行连续（防时间相同错乱）
+#                  od.num DESC                -- 3. 订单内菜品按数量降序
     </select>
 
     <select id="allSales" resultType="com.example.Pojo.DishesSales">
@@ -45,11 +45,11 @@
         <result column="user_url" property="UserUrl"/>
         <result column="nick_name" property="NickName"/>
         <result column="total_price" property="totalPrice"/>
-        <collection property="dishesDtos" ofType="com.example.Pojo.OrderDishesDto">
-            <result column="dish_name" property="DishName"/>
-            <result column="num" property="DishNum"/>
-            <result column="dish_img" property="Url"/>
-        </collection>
+<!--        <collection property="dishesDtos" ofType="com.example.Pojo.OrderDishesDto">-->
+<!--            <result column="dish_name" property="DishName"/>-->
+<!--            <result column="num" property="DishNum"/>-->
+<!--            <result column="dish_img" property="Url"/>-->
+<!--        </collection>-->
     </resultMap>
 
     <!-- 查询所有未支付订单(status=0) -->
@@ -63,19 +63,27 @@
             o.user_id,
             o.all_price AS total_price,
             u.url AS user_url,
-            u.nick_name,
-            od.dish_name,
-            od.num,
-            od.dish_img
+            u.nick_name
+#             od.dish_name,
+#             od.num,
+#             od.dish_img
         FROM orders o
                  LEFT JOIN wx_user u ON o.user_id = u.openid
-                 LEFT JOIN order_details od ON o.order_id = od.order_id
+#                  LEFT JOIN order_details od ON o.order_id = od.order_id
         WHERE o.status = 0
-        ORDER BY o.create_time DESC,        -- 1. 订单按时间倒序
-                 o.order_id,                -- 2. 保证同一订单的行连续（防时间相同错乱）
-                 od.num DESC                -- 3. 订单内菜品按数量降序
+        ORDER BY o.create_time DESC        -- 1. 订单按时间倒序
+#                  o.order_id,                -- 2. 保证同一订单的行连续（防时间相同错乱）
+#                  od.num DESC                -- 3. 订单内菜品按数量降序
     </select>
-
+    <select id="selectDishesByOrderIds" resultType="com.example.Pojo.OrderDishesDto">
+        SELECT
+            od.dish_name,
+            od.num AS DishNum,
+            od.dish_img AS Url
+        FROM order_details od
+        WHERE od.order_id = #{orderId}
+        ORDER BY od.num DESC
+    </select>
 </mapper>
 
 

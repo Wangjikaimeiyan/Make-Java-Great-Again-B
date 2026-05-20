@@ -3,11 +3,13 @@ package com.example.Controller.Manage;
 import com.example.Pojo.DishesSales;
 import com.example.Pojo.Result;
 import com.example.Service.Manage.OrderService;
+import io.lettuce.core.dynamic.annotation.Param;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -28,20 +30,21 @@ public class OrderController {
         return Result.success(dishesSales);
     }
 
-//    查询未支付订单
+//    查询未支付订单(分页查询)
     @GetMapping("/allNotPay")
     @Operation(summary = "查询所有未支付订单")
-    public Result allNotPay(){
+    public Result allNotPay(@Param("pageNum") Integer pageNum, @Param("pageSize") Integer pageSize){
         log.info("查询所有未支付订单");
-        return Result.success(orderService.allNotPay());
+        log.info("pageNum:{},pageSize:{}",pageNum,pageSize);
+        return Result.success(orderService.allNotPay(pageNum, pageSize));
     }
 
 //    /allNotFinish
-//    获取所有未接单
+//    获取所有未接单(分页查询)
     @GetMapping("/allNotFinish")
     @Operation(summary = "获取所有未接单")
-    public Result allNotFinish(){
+    public Result allNotFinish(@Param("pageNum") Integer pageNum, @Param("pageSize") Integer pageSize){
         log.info("获取所有未接单");
-        return Result.success(orderService.allNotFinish());
+        return Result.success(orderService.allNotFinish(pageNum, pageSize));
     }
 }

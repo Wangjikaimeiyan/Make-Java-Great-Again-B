@@ -17,4 +17,7 @@ public interface OrderMapper {
 
 //    获取所有未接单
     List<MangerOrderDto> allNotFinish();
+
+//    获取订单的菜品
+    List<OrderDishesDto> selectDishesByOrderIds(String orderId);
 }
