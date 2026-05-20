@@ -3,6 +3,7 @@
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.example.Mapper.Manage.OrderMapper">
+<!--    所有未接单-->
     <select id="allNotFinish" resultMap="MangerOrderResultMap">
         SELECT
             o.order_id,
@@ -75,6 +76,7 @@
 #                  o.order_id,                -- 2. 保证同一订单的行连续（防时间相同错乱）
 #                  od.num DESC                -- 3. 订单内菜品按数量降序
     </select>
+<!--    订单内菜品-->
     <select id="selectDishesByOrderIds" resultType="com.example.Pojo.OrderDishesDto">
         SELECT
             od.dish_name,
@@ -84,7 +86,8 @@
         WHERE od.order_id = #{orderId}
         ORDER BY od.num DESC
     </select>
-    <select id="allInProgress" resultType="com.example.Pojo.MangerOrderDto">
+<!--    所有进行中订单-->
+    <select id="allInProgress" resultMap="MangerOrderResultMap">
         SELECT
             o.order_id,
             o.create_time,
@@ -106,7 +109,7 @@
 #                  o.order_id,                -- 2. 保证同一订单的行连续（防时间相同错乱）
 #                  od.num DESC                -- 3. 订单内菜品按数量降序
     </select>
-    <select id="allFinished" resultType="com.example.Pojo.MangerOrderDto">
+    <select id="allFinished" resultMap="MangerOrderResultMap">
         SELECT
             o.order_id,
             o.create_time,
