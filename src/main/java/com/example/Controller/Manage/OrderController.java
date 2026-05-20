@@ -71,6 +71,14 @@ public class OrderController {
         Result result = orderService.acceptOrder(orderId);
         return result;
     }
+//    // rejectOrder拒绝接单
+//export const rejectOrder = (orderId) => request.post(`/Order/rejectOrder?orderId=${orderId}`)
+    @PostMapping("/rejectOrder")
+    @Operation(summary = "拒绝接单")
+    public Result rejectOrder(@Param("orderId") String orderId){
+        log.info("拒绝接单");
+        return orderService.rejectOrder(orderId);
+    }
 }
 
 

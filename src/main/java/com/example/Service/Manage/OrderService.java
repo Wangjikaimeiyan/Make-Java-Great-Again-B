@@ -16,4 +16,6 @@ public interface OrderService {
     PageResultDTO<MangerOrderDto> allFinished(Integer pageNum, Integer pageSize);
 
     Result acceptOrder(String orderId);
+
+    Result rejectOrder(String orderId);
 }
