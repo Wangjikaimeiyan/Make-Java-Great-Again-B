@@ -66,6 +66,41 @@ public class OrderServiceImpl implements OrderService {
         }
         return pageResultDTO;
     }
+
+    @Override
+    public Object allInProgress(Integer pageNum, Integer pageSize) {
+        log.info("获取所有进行中订单");
+//        分页
+        PageHelper.startPage(pageNum, pageSize);
+        List<MangerOrderDto> temp = orderMapper.allInProgress();
+
+        Page<MangerOrderDto> p = (Page<MangerOrderDto>) temp;
+        PageResultDTO<MangerOrderDto> pageResultDTO = new PageResultDTO<>(
+            p.getTotal(),
+            p.getResult()
+        );
+        for (MangerOrderDto mangerOrderDto : pageResultDTO.getRows()) {
+            mangerOrderDto.setDishesDtos(orderMapper.selectDishesByOrderIds(mangerOrderDto.getOrderId()));
+        }
+        return pageResultDTO;
+    }
+
+    @Override
+    public Object allFinished(Integer pageNum, Integer pageSize) {
+        log.info("获取所有完成订单");
+        PageHelper.startPage(pageNum, pageSize);
+        List<MangerOrderDto> temp = orderMapper.allFinished();
+
+        Page<MangerOrderDto> p = (Page<MangerOrderDto>) temp;
+        PageResultDTO<MangerOrderDto> pageResultDTO = new PageResultDTO<>(
+            p.getTotal(),
+            p.getResult()
+        );
+        for (MangerOrderDto mangerOrderDto : pageResultDTO.getRows()) {
+            mangerOrderDto.setDishesDtos(orderMapper.selectDishesByOrderIds(mangerOrderDto.getOrderId()));
+        }
+        return pageResultDTO;
+    }
 }
 
 

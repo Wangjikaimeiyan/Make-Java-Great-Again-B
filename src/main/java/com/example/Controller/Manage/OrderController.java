@@ -47,4 +47,21 @@ public class OrderController {
         log.info("获取所有未接单");
         return Result.success(orderService.allNotFinish(pageNum, pageSize));
     }
+
+//      allInProgress
+//    进行中订单
+    @GetMapping("/allInProgress")
+    @Operation(summary = "进行中订单")
+    public Result allInProgress(@Param("pageNum") Integer pageNum, @Param("pageSize") Integer pageSize){
+        log.info("进行中订单");
+        return Result.success(orderService.allInProgress(pageNum, pageSize));
+    }
+//    allFinished
+//    已完成
+    @GetMapping("/allFinished")
+    @Operation(summary = "已完成")
+    public Result allFinished(@Param("pageNum") Integer pageNum, @Param("pageSize") Integer pageSize){
+        log.info("已完成");
+        return Result.success(orderService.allFinished(pageNum, pageSize));
+    }
 }
