@@ -4,6 +4,7 @@ import com.example.Mapper.Manage.OrderMapper;
 import com.example.Pojo.DishesSales;
 import com.example.Pojo.MangerOrderDto;
 import com.example.Pojo.PageResultDTO;
+import com.example.Pojo.Result;
 import com.example.Service.Manage.OrderService;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
@@ -68,7 +69,7 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
-    public Object allInProgress(Integer pageNum, Integer pageSize) {
+    public PageResultDTO<MangerOrderDto> allInProgress(Integer pageNum, Integer pageSize) {
         log.info("获取所有进行中订单");
 //        分页
         PageHelper.startPage(pageNum, pageSize);
@@ -86,7 +87,7 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
-    public Object allFinished(Integer pageNum, Integer pageSize) {
+    public PageResultDTO<MangerOrderDto> allFinished(Integer pageNum, Integer pageSize) {
         log.info("获取所有完成订单");
         PageHelper.startPage(pageNum, pageSize);
         List<MangerOrderDto> temp = orderMapper.allFinished();
@@ -101,6 +102,20 @@ public class OrderServiceImpl implements OrderService {
         }
         return pageResultDTO;
     }
+
+    @Override
+    public Result acceptOrder(String orderId) {
+        log.info("接单");
+        // 直接原子更新，不用先查状态！
+        int flag = orderMapper.acceptOrder(orderId);
+        if (flag == 1) {
+            return Result.success("接单成功");
+        } else {
+            log.info("接单失败，订单已被接单或状态不对");
+            return Result.error("接单失败，订单已被接单或状态不对");
+        }
+    }
+
 }
 
 

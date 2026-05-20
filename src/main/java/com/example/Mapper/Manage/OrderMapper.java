@@ -4,6 +4,8 @@ import com.example.Pojo.DishesSales;
 import com.example.Pojo.MangerOrderDto;
 import com.example.Pojo.OrderDishesDto;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.Update;
 
 import java.util.List;
 
@@ -26,4 +28,13 @@ public interface OrderMapper {
 
 //    已完成订单
     List<MangerOrderDto> allFinished();
+
+//    根据订单id查询订单的状态
+    @Select("select Status from `orders` where order_id=#{orderId}")
+    String selectOrderStatusById(String orderId);
+
+    //才改成5，否则返回0
+    @Update("update `orders` set Status=5 where order_id=#{orderId} AND Status='1'")
+    Integer acceptOrder(String orderId);
+
 }

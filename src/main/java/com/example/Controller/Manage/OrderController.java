@@ -8,10 +8,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -64,4 +61,38 @@ public class OrderController {
         log.info("已完成");
         return Result.success(orderService.allFinished(pageNum, pageSize));
     }
+
+//    接单// 接单acceptOrder
+//export const acceptOrder = (orderId) => request.put(`/Order/acceptOrder?orderId=${orderId}`)
+    @PostMapping("/acceptOrder")
+    @Operation(summary = "接单")
+    public Result acceptOrder(@Param("orderId") String orderId){
+        log.info("接单");
+        Result result = orderService.acceptOrder(orderId);
+        return result;
+    }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
