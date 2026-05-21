@@ -118,7 +118,7 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public Result rejectOrder(String orderId) {
-        log.info("接单");
+        log.info("拒单");
         // 直接原子更新，不用先查状态！
         int flag = orderMapper.rejectOrder(orderId);
         if (flag == 1) {
@@ -126,6 +126,19 @@ public class OrderServiceImpl implements OrderService {
         } else {
             log.info("拒绝失败，订单已被接单或者用户取消或状态不对");
             return Result.error("拒绝失败，订单已被接单或者用户取消或状态不对");
+        }
+    }
+
+    @Override
+    public Result finishOrder(String orderId) {
+        log.info("完成订单");
+        // 直接原子更新，不用先查状态！
+        int flag = orderMapper.finishOrder(orderId);
+        if (flag == 1) {
+            return Result.success("完成订单成功");
+        } else {
+            log.info("完成失败,订单已经被修改或者状态不对");
+            return Result.error("完成失败,订单已经被修改或者状态不对");
         }
     }
 

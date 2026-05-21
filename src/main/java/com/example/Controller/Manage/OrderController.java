@@ -79,6 +79,14 @@ public class OrderController {
         log.info("拒绝接单");
         return orderService.rejectOrder(orderId);
     }
+// 完成进行中的订单
+//    export const finishOrder = (orderId) => request.post(`/Order/finishOrder?orderId=${orderId}`)
+    @PostMapping("/finishOrder")
+    @Operation(summary = "完成进行中的订单")
+    public Result finishOrder(@Param("orderId") String orderId){
+        log.info("完成进行中的订单");
+        return orderService.finishOrder(orderId);
+    }
 }
 
 

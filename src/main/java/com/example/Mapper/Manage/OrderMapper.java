@@ -40,4 +40,8 @@ public interface OrderMapper {
 //    拒单
     @Update("update `orders` set Status=4 where order_id= #{orderId} AND Status='1'")
     int rejectOrder(String orderId);
+
+//    完成订单
+    @Update("update `orders` set Status=3 where order_id= #{orderId} AND Status='5'")
+    int finishOrder(String orderId);
 }

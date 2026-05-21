@@ -18,4 +18,6 @@ public interface OrderService {
     Result acceptOrder(String orderId);
 
     Result rejectOrder(String orderId);
+
+    Result finishOrder(String orderId);
 }
