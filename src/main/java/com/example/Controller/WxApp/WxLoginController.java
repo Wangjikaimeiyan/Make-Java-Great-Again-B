@@ -60,7 +60,11 @@ public class WxLoginController {
 //        生成JWT令牌
         String token = JwtUtils.generateJwt(claims);
         log.info("token:{}", token);
-        return Result.success(token);
+        // 在返回 token 的同时，也返回 openid
+        Map<String, Object> result = new HashMap<>();
+        result.put("token", token);
+        result.put("openid", openid);
+        return Result.success(result);
     }
 
 

@@ -10,10 +10,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 //微信订单管理接口
 @Tag(name = "微信订单管理接口")
@@ -28,6 +25,7 @@ public class WxOrderController {
 
 //    下单逻辑
     @PostMapping("/Order")
+    @Tag(name = "下单逻辑")
 //    public Result order(String openid, String remark, Map<Integer, Integer> dishidCounts){
     public Result order(@RequestBody OrderSubmitDTO dto, HttpServletRequest  request){
         log.info("下单");
@@ -56,8 +54,15 @@ public class WxOrderController {
 //        调用Service层下单逻辑
         return (wxOrder.order(dto));
     }
-//    TODO: 订单查询逻辑
-
+//    订单查询逻辑
+//    查询接单订单，根据用户 id
+//    getUnPayOrder
+    @GetMapping("/getUnPayOrder")
+    @Tag(name = "查询接单订单，根据用户 id")
+    public Result getUnPayOrder(String userId){
+        log.info("查询接单订单，根据用户 id:{}",userId);
+        return null;
+    }
 
 //    TODO: 订单取消逻辑
 }
