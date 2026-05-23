@@ -10,6 +10,7 @@ import java.util.List;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+//  客户端端订单信息
 public class UserOrderDto {
     //    订单id
     private String orderId;

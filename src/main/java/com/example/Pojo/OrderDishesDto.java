@@ -11,6 +11,7 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 @AllArgsConstructor
 public class OrderDishesDto {
+    private Integer DishId;//菜品id
     private String DishName;
     private Integer DishNum;
     private String Url;

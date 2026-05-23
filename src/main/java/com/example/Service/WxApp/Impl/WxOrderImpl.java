@@ -78,4 +78,18 @@ public class WxOrderImpl implements WxOrder {
 //        TODO:稍后改为Result，
         return Result.success("Test");
     }
+
+//    查找未接单代码，根据用户openId
+    @Override
+    public Result getUnPayOrder(String openId) {
+        log.info("查找未接单订单，根据用户openId");
+//        首先查找大体订单
+        ArrayList<UserOrderDto> userOrderDtos = wxOrderMapper.getUnPayOrder(openId);
+//        第二部查找订单详情，菜品详情
+        for (UserOrderDto userOrderDto : userOrderDtos) {
+            ArrayList<OrderDishesDto> dishesDtos = wxOrderMapper.getOrderDishes(userOrderDto.getOrderId());
+            userOrderDto.setDishesDtos(dishesDtos);
+        }
+        return Result.success(userOrderDtos);
+    }
 }

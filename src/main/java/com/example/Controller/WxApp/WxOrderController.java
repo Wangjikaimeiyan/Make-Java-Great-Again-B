@@ -23,18 +23,18 @@ public class WxOrderController {
     @Autowired
     private StatueService statueService;
 
-//    下单逻辑
+    //    下单逻辑
     @PostMapping("/Order")
     @Tag(name = "下单逻辑")
 //    public Result order(String openid, String remark, Map<Integer, Integer> dishidCounts){
-    public Result order(@RequestBody OrderSubmitDTO dto, HttpServletRequest  request){
+    public Result order(@RequestBody OrderSubmitDTO dto, HttpServletRequest request) {
         log.info("下单");
 //        校验店铺营业状态
-        Integer shopstatue =  statueService.getShopStatue();
-        if (shopstatue == null || shopstatue != 1){
+        Integer shopstatue = statueService.getShopStatue();
+        if (shopstatue == null || shopstatue != 1) {
             return Result.error("店铺已打烊");
         }
-        if (dto.getRemark() == null || dto.getRemark().isEmpty()){
+        if (dto.getRemark() == null || dto.getRemark().isEmpty()) {
             dto.setRemark("无");
         }
         String token = request.getHeader("token");
@@ -42,26 +42,37 @@ public class WxOrderController {
         try {
             Claims claims = JwtUtils.parseJWT(token);
             openid = claims.get("openid", String.class);
-            log.info("openid:{}",openid);
-            if (openid == null|| openid.isEmpty()){
+            log.info("openid:{}", openid);
+            if (openid == null || openid.isEmpty()) {
                 return Result.error("无效凭证");
             }
             dto.setOpenid(openid);
-        } catch (Exception e){
+        } catch (Exception e) {
             return Result.error("登录过期或者无效凭证");
         }
-        log.info("{}{}{}",dto.getOpenid(),dto.getRemark(),dto.getDishidCounts());
+        log.info("{}{}{}", dto.getOpenid(), dto.getRemark(), dto.getDishidCounts());
 //        调用Service层下单逻辑
         return (wxOrder.order(dto));
     }
-//    订单查询逻辑
-//    查询接单订单，根据用户 id
+
+    //    订单查询逻辑
+//    查询未接单订单，根据用户 id
 //    getUnPayOrder
     @GetMapping("/getUnPayOrder")
-    @Tag(name = "查询接单订单，根据用户 id")
-    public Result getUnPayOrder(String userId){
-        log.info("查询接单订单，根据用户 id:{}",userId);
-        return null;
+    @Tag(name = "查询未支付订单，根据用户 openId")
+    public Result getUnPayOrder(@RequestHeader("token") String token) {
+        // 1. 解析 JWT 令牌，获取负载内容
+        Claims claims = JwtUtils.parseJWT(token);
+        // 2. 从负载中取出登录时存入的 openid
+        String openId = claims.get("openid", String.class);
+        log.info("查询未支付订单，用户 openId: {}", openId);
+
+        try {
+            Result result = wxOrder.getUnPayOrder(openId);
+            return result;
+        } catch (Exception e) {
+            return Result.error("服务器出现故障,查询失败");
+        }
     }
 
 //    TODO: 订单取消逻辑
