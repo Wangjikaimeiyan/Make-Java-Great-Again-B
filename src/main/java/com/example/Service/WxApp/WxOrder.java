@@ -8,4 +8,10 @@ public interface WxOrder {
     Result order(OrderSubmitDTO dto);
 
     Result getUnPayOrder(String openId);
+
+    Result getPayOrder(String openId);
+
+    Result getProcessingOrder(String openId);
+
+    Result getFinishOrder(String openId);
 }

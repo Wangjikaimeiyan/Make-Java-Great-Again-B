@@ -34,4 +34,17 @@ public interface WxOrderMapper {
 //    查询订单的菜品
     @Select("select dish_id,dish_name,dish_img AS Url,num as dishNum,price from order_details where order_id = #{orderId}")
     ArrayList<OrderDishesDto> getOrderDishes(String orderId);
+
+//    查询已支付订单
+    @Select("select order_id, create_time as orderTime, pay_time, status, remark, all_price as totalPrice " +
+            "from orders where status = 1 and user_id = #{openId} order by create_time desc")
+    ArrayList<UserOrderDto> getPayOrder(String openId);
+
+    @Select("select order_id, create_time as orderTime, pay_time, status, remark, all_price as totalPrice " +
+            "from orders where status = 5 and user_id = #{openId} order by create_time desc")
+    ArrayList<UserOrderDto> getProcessingOrder(String openId);
+
+    @Select("select order_id, create_time as orderTime, pay_time, status, remark, all_price as totalPrice " +
+            "from orders where status in (3,4) and user_id = #{openId} order by create_time desc")
+    ArrayList<UserOrderDto> getFinishOrder(String openId);
 }

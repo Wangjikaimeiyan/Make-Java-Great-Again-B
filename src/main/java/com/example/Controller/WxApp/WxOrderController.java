@@ -75,5 +75,50 @@ public class WxOrderController {
         }
     }
 
+    //    获取已支付订单
+    @GetMapping("/getPayOrder")
+    @Tag(name = "查询已支付订单，根据用户 openId")
+    public Result getPayOrder(@RequestHeader("token") String token) {
+        Claims claims = JwtUtils.parseJWT(token);
+        String openId = claims.get("openid", String.class);
+        log.info("查询已支付订单，用户 openId: {}", openId);
+        try {
+            return wxOrder.getPayOrder(openId);
+        } catch (Exception e) {
+            log.error("查询已支付订单失败", e);
+            return Result.error("服务器出现故障,查询失败");
+        }
+    }
+
+    //    进行中
+    @GetMapping("/getProcessingOrder")
+    @Tag(name = "查询进行中订单，根据用户 openId")
+    public Result getProcessingOrder(@RequestHeader("token") String token) {
+        Claims claims = JwtUtils.parseJWT(token);
+        String openId = claims.get("openid", String.class);
+        log.info("查询进行中订单，用户 openId: {}", openId);
+        try {
+            return wxOrder.getProcessingOrder(openId);
+        } catch (Exception e) {
+            log.error("查询进行中订单失败", e);
+            return Result.error("服务器出现故障,查询失败");
+        }
+    }
+
+//    已完成已取消
+    @GetMapping("/getFinishOrder")
+    @Tag(name = "查询已完成/已取消订单，根据用户 openId")
+    public Result getFinishOrder(@RequestHeader("token") String token) {
+        Claims claims = JwtUtils.parseJWT(token);
+        String openId = claims.get("openid", String.class);
+        log.info("查询已完成/已取消订单，用户 openId: {}", openId);
+        try {
+            return wxOrder.getFinishOrder(openId);
+        } catch (Exception e) {
+            log.error("查询已完成/已取消订单失败", e);
+            return Result.error("服务器出现故障,查询失败");
+        }
+    }
+
 //    TODO: 订单取消逻辑
 }

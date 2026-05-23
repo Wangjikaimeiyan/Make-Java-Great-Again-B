@@ -92,4 +92,45 @@ public class WxOrderImpl implements WxOrder {
         }
         return Result.success(userOrderDtos);
     }
+
+//    查找已支付订单
+    @Override
+    public Result getPayOrder(String openId) {
+        log.info("查找未接单订单（已支付），根据用户 openId: {}", openId);
+
+        // 第一步：查询该用户所有“已支付、未接单”的订单（状态为 1）
+        ArrayList<UserOrderDto> userOrderDtos = wxOrderMapper.getPayOrder(openId);
+
+        // 第二步：遍历每个订单，查询对应的菜品列表并填入
+        for (UserOrderDto userOrderDto : userOrderDtos) {
+            ArrayList<OrderDishesDto> dishesDtos = wxOrderMapper.getOrderDishes(userOrderDto.getOrderId());
+            userOrderDto.setDishesDtos(dishesDtos);
+        }
+
+        return Result.success(userOrderDtos);
+    }
+
+    @Override
+    public Result getProcessingOrder(String openId) {
+        log.info("查找进行中订单，根据用户 openId: {}", openId);
+        // 第一步：查询状态为 5 的订单
+        ArrayList<UserOrderDto> userOrderDtos = wxOrderMapper.getProcessingOrder(openId);
+        // 第二步：填充菜品列表
+        for (UserOrderDto userOrderDto : userOrderDtos) {
+            ArrayList<OrderDishesDto> dishesDtos = wxOrderMapper.getOrderDishes(userOrderDto.getOrderId());
+            userOrderDto.setDishesDtos(dishesDtos);
+        }
+        return Result.success(userOrderDtos);
+    }
+
+    @Override
+    public Result getFinishOrder(String openId) {
+        log.info("查找已完成/已取消订单，根据用户 openId: {}", openId);
+        ArrayList<UserOrderDto> userOrderDtos = wxOrderMapper.getFinishOrder(openId);
+        for (UserOrderDto userOrderDto : userOrderDtos) {
+            ArrayList<OrderDishesDto> dishesDtos = wxOrderMapper.getOrderDishes(userOrderDto.getOrderId());
+            userOrderDto.setDishesDtos(dishesDtos);
+        }
+        return Result.success(userOrderDtos);
+    }
 }
