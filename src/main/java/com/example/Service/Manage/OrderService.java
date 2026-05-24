@@ -20,4 +20,6 @@ public interface OrderService {
     Result rejectOrder(String orderId);
 
     Result finishOrder(String orderId);
+
+    MangerOrderDto queryOrderById(String orderId);
 }

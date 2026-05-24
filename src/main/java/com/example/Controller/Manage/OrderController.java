@@ -1,6 +1,7 @@
 package com.example.Controller.Manage;
 
 import com.example.Pojo.DishesSales;
+import com.example.Pojo.MangerOrderDto;
 import com.example.Pojo.Result;
 import com.example.Service.Manage.OrderService;
 import io.lettuce.core.dynamic.annotation.Param;
@@ -86,6 +87,19 @@ public class OrderController {
     public Result finishOrder(@Param("orderId") String orderId){
         log.info("完成进行中的订单");
         return orderService.finishOrder(orderId);
+    }
+    // 根据订单id查询订单
+//    export const queryOrderById = (orderId) => request.get(`/Order/queryOrderById?orderId=${orderId}`)
+    @GetMapping("/queryOrderById")
+    @Operation(summary = "根据订单id查询订单")
+    public Result queryOrderById(@Param("orderId") String orderId){
+        log.info("根据订单id查询订单");
+        MangerOrderDto mangerOrderDto = orderService.queryOrderById(orderId);
+        if (mangerOrderDto != null){
+            return Result.success(mangerOrderDto);
+        } else {
+            return Result.error("订单不存在");
+        }
     }
 }
 

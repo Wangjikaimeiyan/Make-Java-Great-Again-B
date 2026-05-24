@@ -79,9 +79,11 @@
 <!--    订单内菜品-->
     <select id="selectDishesByOrderIds" resultType="com.example.Pojo.OrderDishesDto">
         SELECT
+            od.dish_id,
             od.dish_name,
             od.num AS DishNum,
-            od.dish_img AS Url
+            od.dish_img AS Url,
+            od.price
         FROM order_details od
         WHERE od.order_id = #{orderId}
         ORDER BY od.num DESC
@@ -130,6 +132,22 @@
         ORDER BY o.create_time DESC        -- 1. 订单按时间倒序
 #                  o.order_id,                -- 2. 保证同一订单的行连续（防时间相同错乱）
 #                  od.num DESC                -- 3. 订单内菜品按数量降序
+    </select>
+    <select id="queryOrderById" resultType="com.example.Pojo.MangerOrderDto">
+#         根据订单id查询订单
+         SELECT
+              o.order_id,
+              o.create_time AS orderTime,
+              o.pay_time,
+              o.status AS Status,
+              o.remark,
+              o.user_id,
+              o.all_price AS totalPrice,
+              u.url AS user_url,
+              u.nick_name
+         FROM orders o
+                  LEFT JOIN wx_user u ON o.user_id = u.openid
+          WHERE o.order_id = #{orderId}
     </select>
 </mapper>
 

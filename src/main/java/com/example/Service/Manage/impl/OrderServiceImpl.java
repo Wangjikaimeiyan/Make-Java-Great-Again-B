@@ -142,6 +142,24 @@ public class OrderServiceImpl implements OrderService {
         }
     }
 
+//    根据订单id查询订单
+    @Override
+    public MangerOrderDto queryOrderById(String orderId) {
+        log.info("根据订单id查询订单");
+//        首先查询订单简略 信息
+        MangerOrderDto mangerOrderDto = orderMapper.queryOrderById(orderId);
+        if (mangerOrderDto != null){
+//            查询订单的菜品
+            mangerOrderDto.setDishesDtos(orderMapper.selectDishesByOrderIds(orderId));
+//            其次查询订单的详细信息
+//            mangerOrderDto.setDishesDtos(orderMapper.selectDishesByOrderIds(mangerOrderDto.getOrderId()));
+            mangerOrderDto.setDishesDtos(orderMapper.selectDishesByOrderIds(orderId));
+            return mangerOrderDto;
+        } else {
+            return null;
+        }
+    }
+
 }
 
 

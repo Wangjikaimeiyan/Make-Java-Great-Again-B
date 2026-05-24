@@ -44,4 +44,7 @@ public interface OrderMapper {
 //    完成订单
     @Update("update `orders` set Status=3 where order_id= #{orderId} AND Status='5'")
     int finishOrder(String orderId);
+
+    //根据订单id查询订单
+    MangerOrderDto queryOrderById(String orderId);
 }
