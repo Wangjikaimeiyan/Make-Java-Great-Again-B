@@ -6,7 +6,9 @@ import com.example.Pojo.Orders;
 import com.example.Pojo.UserOrderDto;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.Update;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 @Mapper
@@ -47,4 +49,12 @@ public interface WxOrderMapper {
     @Select("select order_id, create_time as orderTime, pay_time, status, remark, all_price as totalPrice " +
             "from orders where status in (3,4) and user_id = #{openId} order by create_time desc")
     ArrayList<UserOrderDto> getFinishOrder(String openId);
+
+//    用户支付
+    @Update("update orders set status = 1,pay_time = #{payTime} where order_id = #{orderId}")
+    Integer payOrderById(String orderId, LocalDateTime payTime);
+
+//    根据订单id查询订单状态
+    @Select("select status from orders where order_id = #{orderId}")
+    Integer getOrderStatue(String orderId);
 }

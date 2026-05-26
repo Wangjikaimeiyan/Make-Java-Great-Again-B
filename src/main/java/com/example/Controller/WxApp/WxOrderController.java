@@ -119,6 +119,19 @@ public class WxOrderController {
             return Result.error("服务器出现故障,查询失败");
         }
     }
-
-//    TODO: 订单取消逻辑
+//    用户支付接口
+//    request({
+//        url: "/WxUser/toPay",
+//                method: "POST",
+//                data: {
+//            orderId: orderId
+//        }
+    @PostMapping("/toPay")
+    @Tag(name = "用户支付接口")
+    public Result toPay(@RequestBody String orderId) {
+        log.info("用户支付接口{}", orderId);
+        Result result = wxOrder.toPay(orderId);
+        return result;
+    }
+////    TODO: 订单取消逻辑
 }

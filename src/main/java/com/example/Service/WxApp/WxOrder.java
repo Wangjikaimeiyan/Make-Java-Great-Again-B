@@ -14,4 +14,6 @@ public interface WxOrder {
     Result getProcessingOrder(String openId);
 
     Result getFinishOrder(String openId);
+
+    Result toPay(String orderId);
 }

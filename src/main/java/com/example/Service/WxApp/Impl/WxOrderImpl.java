@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.interceptor.TransactionAspectSupport;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.UUID;
@@ -132,5 +133,27 @@ public class WxOrderImpl implements WxOrder {
             userOrderDto.setDishesDtos(dishesDtos);
         }
         return Result.success(userOrderDtos);
+    }
+
+//    用户支付
+    @Override
+    public Result toPay(String orderId) {
+        log.info("用户支付");
+        LocalDateTime payTime = java.time.LocalDateTime.now();
+        Integer temp = wxOrderMapper.payOrderById(orderId,payTime);
+        if (temp == 1){
+//            查询status
+            Integer status = wxOrderMapper.getOrderStatue(orderId);
+            if (status == 1){
+                log.info("支付成功");
+                return Result.success("支付成功");
+            } else {
+                log.info("支付失败,已经进入判断");
+                return Result.error("支付失败1");
+            }
+        } else {
+            log.info("支付失败");
+            return Result.error("支付失败2");
+        }
     }
 }
