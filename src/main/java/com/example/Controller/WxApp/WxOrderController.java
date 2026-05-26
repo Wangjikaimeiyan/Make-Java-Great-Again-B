@@ -133,5 +133,4 @@ public class WxOrderController {
         Result result = wxOrder.toPay(orderId);
         return result;
     }
-////    TODO: 订单取消逻辑
 }

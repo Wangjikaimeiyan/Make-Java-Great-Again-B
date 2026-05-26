@@ -77,7 +77,7 @@ public class WxOrderImpl implements WxOrder {
         log.info("插入订单详情");
         wxOrderMapper.insertOrderDetails(details);
 //        TODO:稍后改为Result，
-        return Result.success("Test");
+        return Result.success();
     }
 
 //    查找未接单代码，根据用户openId
