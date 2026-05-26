@@ -3,10 +3,13 @@ package com.example.Mapper.Manage;
 import com.example.Pojo.DishesSales;
 import com.example.Pojo.MangerOrderDto;
 import com.example.Pojo.OrderDishesDto;
+import com.example.Pojo.Orders;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Update;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Mapper
@@ -47,4 +50,10 @@ public interface OrderMapper {
 
     //根据订单id查询订单
     MangerOrderDto queryOrderById(String orderId);
+
+//    查询当日营业额
+    BigDecimal queryTodayTurnover(LocalDateTime start, LocalDateTime end);
+
+//    查询总营业额
+    BigDecimal queryAllTurnover();
 }

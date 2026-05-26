@@ -21,7 +21,7 @@ public class StatueController {
     @Autowired
     private StatueService statueService;
 
-//    修改营业状态
+    //    修改营业状态
     @GetMapping("/update")
     @Operation(summary = "修改营业状态")
     public Result updateStatue(@RequestParam Integer statue) {

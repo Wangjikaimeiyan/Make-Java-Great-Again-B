@@ -149,6 +149,18 @@
                   LEFT JOIN wx_user u ON o.user_id = u.openid
           WHERE o.order_id = #{orderId}
     </select>
+    <select id="queryTodayTurnover" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(all_price), 0)
+        FROM orders
+        WHERE create_time >= #{start}
+          AND create_time &lt; #{end}
+          AND status IN (1, 3, 5)
+    </select>
+    <select id="queryAllTurnover" resultType="java.math.BigDecimal">
+            SELECT COALESCE(SUM(all_price), 0)
+            FROM orders
+            WHERE status IN (1, 3, 5)
+    </select>
 </mapper>
 
 

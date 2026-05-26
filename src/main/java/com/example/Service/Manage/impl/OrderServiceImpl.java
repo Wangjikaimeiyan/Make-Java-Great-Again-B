@@ -1,10 +1,7 @@
 package com.example.Service.Manage.impl;
 
 import com.example.Mapper.Manage.OrderMapper;
-import com.example.Pojo.DishesSales;
-import com.example.Pojo.MangerOrderDto;
-import com.example.Pojo.PageResultDTO;
-import com.example.Pojo.Result;
+import com.example.Pojo.*;
 import com.example.Service.Manage.OrderService;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
@@ -12,6 +9,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -160,6 +159,21 @@ public class OrderServiceImpl implements OrderService {
         }
     }
 
+//    统计当日营业额
+    @Override
+    public BigDecimal queryTodayTurnover() {
+        log.info("统计当日营业额");
+        LocalDateTime start = LocalDateTime.now().withHour(0).withMinute(0).withSecond(0).withNano(0);
+        LocalDateTime end = start.plusDays(1);
+        return orderMapper.queryTodayTurnover(start, end);
+    }
+
+//    统计总营业额
+    @Override
+    public BigDecimal queryAllTurnover() {
+        log.info("统计总营业额");
+        return orderMapper.queryAllTurnover();
+    }
 }
 
 

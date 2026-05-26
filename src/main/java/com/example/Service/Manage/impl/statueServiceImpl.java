@@ -8,6 +8,7 @@ import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.concurrent.TimeUnit;
 
 @Slf4j
@@ -35,6 +36,16 @@ public class statueServiceImpl implements StatueService {
         // 不存在默认 0 停业 / 自行改成1
         log.info("✅ 营业状态查询成功");
         return statue == null ? 0 : statue;
+    }
+
+    @Cacheable(value = "Turnover", key = "'Today'", unless = "#result == null")
+    public BigDecimal queryTodayTurnover() {
+        return null;
+    }
+
+    @Cacheable(value = "Turnover", key = "'All'", unless = "#result == null")
+    public BigDecimal queryAllTurnover() {
+        return null;
     }
 
 //

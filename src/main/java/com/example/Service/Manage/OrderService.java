@@ -2,6 +2,7 @@ package com.example.Service.Manage;
 
 import com.example.Pojo.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface OrderService {
@@ -22,4 +23,9 @@ public interface OrderService {
     Result finishOrder(String orderId);
 
     MangerOrderDto queryOrderById(String orderId);
+
+    BigDecimal queryTodayTurnover();
+
+    BigDecimal queryAllTurnover();
+
 }
