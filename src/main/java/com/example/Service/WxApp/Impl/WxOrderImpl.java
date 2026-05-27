@@ -156,4 +156,39 @@ public class WxOrderImpl implements WxOrder {
             return Result.error("支付失败2");
         }
     }
+
+//    取消订单
+    @Override
+    public Result cancelOrder(String orderId) {
+        log.info("客户取消订单");
+        // 直接原子更新，不用先查状态！
+        int flag = wxOrderMapper.rejectOrder(orderId);
+        if (flag == 1) {
+//        TODO 回撤销量
+//            首先查询订单的菜品 OrderSubmitDTO
+            MangerOrderDto mangerOrderDto = wxOrderMapper.queryOrderById(orderId);
+            if (mangerOrderDto != null) {
+//            查询订单的菜品
+                mangerOrderDto.setDishesDtos(wxOrderMapper.selectDishesByOrderIds(orderId));
+//            然后减销量
+                for (OrderDishesDto orderDishesDto : mangerOrderDto.getDishesDtos()) {//遍历订单的菜品
+                    DishesSales dishesSales = new DishesSales();
+                    dishesSales.setName(orderDishesDto.getDishName());
+                    dishesSales.setSales(orderDishesDto.getDishNum());
+                    dishesSales.setDishId(orderDishesDto.getDishId());
+//                    查询总计销量
+                    Integer  sales = wxOrderMapper.selectSalesByDishName(orderDishesDto.getDishId());
+//                    减去销量
+                    dishesSales.setSales(sales - orderDishesDto.getDishNum());
+//                    更新
+                    wxOrderMapper.turnAroundSales(dishesSales);
+                }
+            }
+//            扩充退款逻辑
+            return Result.success("拒绝接单成功");
+        } else {
+            log.info("拒绝失败，订单已被接单或者用户取消或状态不对");
+            return Result.error("拒绝失败，订单已被接单或者用户取消或状态不对");
+        }
+    }
 }

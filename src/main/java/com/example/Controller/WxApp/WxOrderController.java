@@ -133,4 +133,12 @@ public class WxOrderController {
         Result result = wxOrder.toPay(orderId);
         return result;
     }
+//    "/WxUser/cancelOrder",
+//    客户取消订单
+    @PostMapping("/cancelOrder")
+    @Tag(name = "取消订单接口")
+    public Result cancelOrder(@RequestBody String orderId) {
+        log.info("取消订单接口{}", orderId);
+        return wxOrder.cancelOrder(orderId);
+    }
 }

@@ -16,4 +16,6 @@ public interface WxOrder {
     Result getFinishOrder(String openId);
 
     Result toPay(String orderId);
+
+    Result cancelOrder(String orderId);
 }
