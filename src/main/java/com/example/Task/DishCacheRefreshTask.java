@@ -22,7 +22,7 @@ public class DishCacheRefreshTask {
      * cron表达式: 秒 分 时 日 月 周
      * * /10 * * * * ? 表示每10秒执行一次
      */
-    @Scheduled(cron = "0 0/5 * * * ?")
+    @Scheduled(cron = "0 0/5 * * * ?")// 每5分钟执行一次
     @CacheEvict(value = "Dish", key = "'all'")
     public void refreshDishCache() {
         log.info("====== 开始定时刷新菜品缓存 ======");

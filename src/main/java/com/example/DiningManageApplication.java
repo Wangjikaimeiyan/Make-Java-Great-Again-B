@@ -23,13 +23,13 @@ import java.io.IOException;
 public class DiningManageApplication {
 
 	public static void main(String[] args) {
-		String batPath = "D:"+ File.separator +"work-develop-app"+ File.separator +"redis"+ File.separator +"Redis-x64-3.2.100"+ File.separator +"一键启动.bat";
-		try {
-			Runtime.getRuntime().exec(batPath);
-			System.out.println("redis启动成功");
-		} catch (IOException e) {
-			throw new RuntimeException(e);
-		}
+//		String batPath = "D:"+ File.separator +"work-develop-app"+ File.separator +"redis"+ File.separator +"Redis-x64-3.2.100"+ File.separator +"一键启动.bat";
+//		try {
+//			Runtime.getRuntime().exec(batPath);
+//			System.out.println("redis启动成功");
+//		} catch (IOException e) {
+//			throw new RuntimeException(e);
+//		}
 		SpringApplication.run(DiningManageApplication.class, args);
 		System.out.println("启动成功");
 	}

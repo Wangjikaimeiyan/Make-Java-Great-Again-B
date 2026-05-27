@@ -56,4 +56,12 @@ public interface OrderMapper {
 
 //    查询总营业额
     BigDecimal queryAllTurnover();
+
+//    根据dishId查询销量
+    @Select("select sale_count from dish_sale where dish_id=#{dishId}")
+    Integer selectSalesByDishName(Integer dishId);
+
+//    更新销量
+    @Update("update dish_sale set sale_count=#{sales} where dish_id=#{dishId}")
+    void updateSales(DishesSales dishesSales);
 }

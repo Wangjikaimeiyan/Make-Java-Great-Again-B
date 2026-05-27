@@ -26,7 +26,7 @@ public class OrderServiceImpl implements OrderService {
         return orderMapper.allSales();
     }
 
-//    查询所有未支付订单
+    //    查询所有未支付订单
     @Override
     public PageResultDTO<MangerOrderDto> allNotPay(Integer pageNum, Integer pageSize) {
         log.info("Service查询所有未支付订单");
@@ -47,7 +47,7 @@ public class OrderServiceImpl implements OrderService {
         return pageResultDTO;
     }
 
-//    获取所有未接单
+    //    获取所有未接单
     @Override
     public PageResultDTO<MangerOrderDto> allNotFinish(Integer pageNum, Integer pageSize) {
         log.info("获取所有未接单");
@@ -57,8 +57,8 @@ public class OrderServiceImpl implements OrderService {
 
         Page<MangerOrderDto> p = (Page<MangerOrderDto>) temp;
         PageResultDTO<MangerOrderDto> pageResultDTO = new PageResultDTO<>(
-            p.getTotal(),
-            p.getResult()
+                p.getTotal(),
+                p.getResult()
         );
 //        return orderMapper.allNotFinish();
         for (MangerOrderDto mangerOrderDto : pageResultDTO.getRows()) {
@@ -76,8 +76,8 @@ public class OrderServiceImpl implements OrderService {
 
         Page<MangerOrderDto> p = (Page<MangerOrderDto>) temp;
         PageResultDTO<MangerOrderDto> pageResultDTO = new PageResultDTO<>(
-            p.getTotal(),
-            p.getResult()
+                p.getTotal(),
+                p.getResult()
         );
         for (MangerOrderDto mangerOrderDto : pageResultDTO.getRows()) {
             mangerOrderDto.setDishesDtos(orderMapper.selectDishesByOrderIds(mangerOrderDto.getOrderId()));
@@ -85,6 +85,7 @@ public class OrderServiceImpl implements OrderService {
         return pageResultDTO;
     }
 
+    //    获取所有进行中订单
     @Override
     public PageResultDTO<MangerOrderDto> allFinished(Integer pageNum, Integer pageSize) {
         log.info("获取所有完成订单");
@@ -93,8 +94,8 @@ public class OrderServiceImpl implements OrderService {
 
         Page<MangerOrderDto> p = (Page<MangerOrderDto>) temp;
         PageResultDTO<MangerOrderDto> pageResultDTO = new PageResultDTO<>(
-            p.getTotal(),
-            p.getResult()
+                p.getTotal(),
+                p.getResult()
         );
         for (MangerOrderDto mangerOrderDto : pageResultDTO.getRows()) {
             mangerOrderDto.setDishesDtos(orderMapper.selectDishesByOrderIds(mangerOrderDto.getOrderId()));
@@ -102,6 +103,7 @@ public class OrderServiceImpl implements OrderService {
         return pageResultDTO;
     }
 
+    //    接单
     @Override
     public Result acceptOrder(String orderId) {
         log.info("接单");
@@ -115,6 +117,7 @@ public class OrderServiceImpl implements OrderService {
         }
     }
 
+    //    拒单
     @Override
     public Result rejectOrder(String orderId) {
         log.info("拒单");
@@ -123,9 +126,25 @@ public class OrderServiceImpl implements OrderService {
         if (flag == 1) {
 //        TODO 回撤销量
 //            首先查询订单的菜品 OrderSubmitDTO
-
+            MangerOrderDto mangerOrderDto = orderMapper.queryOrderById(orderId);
+            if (mangerOrderDto != null) {
+//            查询订单的菜品
+                mangerOrderDto.setDishesDtos(orderMapper.selectDishesByOrderIds(orderId));
 //            然后减销量
-
+                for (OrderDishesDto orderDishesDto : mangerOrderDto.getDishesDtos()) {//遍历订单的菜品
+                    DishesSales dishesSales = new DishesSales();
+                    dishesSales.setName(orderDishesDto.getDishName());
+                    dishesSales.setSales(orderDishesDto.getDishNum());
+                    dishesSales.setDishId(orderDishesDto.getDishId());
+//                    查询总计销量
+                    Integer  sales = orderMapper.selectSalesByDishName(orderDishesDto.getDishId());
+//                    减去销量
+                    dishesSales.setSales(sales - orderDishesDto.getDishNum());
+//                    更新
+                    orderMapper.updateSales(dishesSales);
+                }
+            }
+//            扩充退款逻辑
             return Result.success("拒绝接单成功");
         } else {
             log.info("拒绝失败，订单已被接单或者用户取消或状态不对");
@@ -133,6 +152,7 @@ public class OrderServiceImpl implements OrderService {
         }
     }
 
+    //    完成订单
     @Override
     public Result finishOrder(String orderId) {
         log.info("完成订单");
@@ -146,13 +166,13 @@ public class OrderServiceImpl implements OrderService {
         }
     }
 
-//    根据订单id查询订单
+    //    根据订单id查询订单
     @Override
     public MangerOrderDto queryOrderById(String orderId) {
         log.info("根据订单id查询订单");
 //        首先查询订单简略 信息
         MangerOrderDto mangerOrderDto = orderMapper.queryOrderById(orderId);
-        if (mangerOrderDto != null){
+        if (mangerOrderDto != null) {
 //            查询订单的菜品
             mangerOrderDto.setDishesDtos(orderMapper.selectDishesByOrderIds(orderId));
 //            其次查询订单的详细信息
@@ -164,7 +184,7 @@ public class OrderServiceImpl implements OrderService {
         }
     }
 
-//    统计当日营业额
+    //    统计当日营业额
     @Override
     public BigDecimal queryTodayTurnover() {
         log.info("统计当日营业额");
@@ -173,7 +193,7 @@ public class OrderServiceImpl implements OrderService {
         return orderMapper.queryTodayTurnover(start, end);
     }
 
-//    统计总营业额
+    //    统计总营业额
     @Override
     public BigDecimal queryAllTurnover() {
         log.info("统计总营业额");
