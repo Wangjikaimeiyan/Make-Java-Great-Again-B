@@ -8,6 +8,7 @@ import com.github.pagehelper.PageHelper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -137,7 +138,7 @@ public class OrderServiceImpl implements OrderService {
                     dishesSales.setSales(orderDishesDto.getDishNum());
                     dishesSales.setDishId(orderDishesDto.getDishId());
 //                    查询总计销量
-                    Integer  sales = orderMapper.selectSalesByDishName(orderDishesDto.getDishId());
+                    Integer sales = orderMapper.selectSalesByDishName(orderDishesDto.getDishId());
 //                    减去销量
                     dishesSales.setSales(sales - orderDishesDto.getDishNum());
 //                    更新
@@ -198,6 +199,36 @@ public class OrderServiceImpl implements OrderService {
     public BigDecimal queryAllTurnover() {
         log.info("统计总营业额");
         return orderMapper.queryAllTurnover();
+    }
+
+    //    清空未支付订单
+    @Override
+    @Transactional
+    public void clearNotPayOrder() {
+//        首先查询未支付订单
+        List<MangerOrderDto> mangerOrderDtos = orderMapper.allNotPay();
+//        其次删除未支付的订单的详情菜品
+        for (MangerOrderDto mangerOrderDto : mangerOrderDtos) {
+//            查询订单的菜品
+            mangerOrderDto.setDishesDtos(orderMapper.selectDishesByOrderIds(mangerOrderDto.getOrderId()));
+//            然后减销量
+            for (OrderDishesDto orderDishesDto : mangerOrderDto.getDishesDtos()) {
+                DishesSales dishesSales = new DishesSales();
+                dishesSales.setName(orderDishesDto.getDishName());
+                dishesSales.setSales(orderDishesDto.getDishNum());
+                dishesSales.setDishId(orderDishesDto.getDishId());
+//                    查询总计销量
+                Integer sales = orderMapper.selectSalesByDishName(orderDishesDto.getDishId());
+//                    减去销量
+                dishesSales.setSales(sales - orderDishesDto.getDishNum());
+//                    更新
+                orderMapper.updateSales(dishesSales);
+//                然后根据订单id删除菜品
+            }
+            orderMapper.deleteNotPayOrderDishes(mangerOrderDto.getOrderId());
+        }
+//        最后删除未支付订单
+        orderMapper.clearNotPayOrder();
     }
 }
 

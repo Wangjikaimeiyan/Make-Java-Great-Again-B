@@ -4,6 +4,7 @@ import com.example.Pojo.DishesSales;
 import com.example.Pojo.MangerOrderDto;
 import com.example.Pojo.OrderDishesDto;
 import com.example.Pojo.Orders;
+import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Update;
@@ -64,4 +65,12 @@ public interface OrderMapper {
 //    更新销量
     @Update("update dish_sale set sale_count=#{sales} where dish_id=#{dishId}")
     void updateSales(DishesSales dishesSales);
+
+//    清空未支付订单
+    @Delete("delete from `orders` where Status='0'")
+    void clearNotPayOrder();
+
+//    删除未支付订单的详情
+    @Delete("delete from `order_details` where order_id=#{orderId}")
+    void deleteNotPayOrderDishes(String orderId);
 }

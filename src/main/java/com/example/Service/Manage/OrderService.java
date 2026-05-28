@@ -28,4 +28,5 @@ public interface OrderService {
 
     BigDecimal queryAllTurnover();
 
+    void clearNotPayOrder();
 }
