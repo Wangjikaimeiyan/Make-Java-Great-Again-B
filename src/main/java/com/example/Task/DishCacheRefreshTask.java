@@ -42,6 +42,7 @@ public class DishCacheRefreshTask {
 
 
 //    每到午夜清空未支付订单
+//    @Scheduled(cron = "0 0 0 * * ?")
     @Scheduled(cron = "0 0 0 * * ?")
     public void clearNotPayOrder() {
         log.info("====== 开始定时清空未支付订单 ======");

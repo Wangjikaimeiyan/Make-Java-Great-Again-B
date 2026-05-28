@@ -24,12 +24,20 @@ spring:
       #      最大请求文件大小
       max-request-size: 1024MB
 #      ollama大模型
+#  ai:
+#    ollama:
+#      base-url: http://localhost:11434
+#      chat:
+#        model: deepseek-r1:8b
   ai:
-    ollama:
-      base-url: http://localhost:11434
+    openai:
+      base-url: https://api.deepseek.com
+      api-key: ${DEEPSEEK_API_KEY}  # 用你准备的那个
       chat:
-        model: deepseek-r1:8b
-
+        enabled: true
+        options:
+          model: deepseek-chat       # 不要用 deepseek-reasoner，那个会深度思考太慢
+          temperature: 0.7
 mybatis:
   configuration:
     #驼峰命名
