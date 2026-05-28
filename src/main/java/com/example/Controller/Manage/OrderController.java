@@ -127,6 +127,15 @@ public class OrderController {
         BigDecimal allTurnover = orderService.queryAllTurnover();
         return Result.success(allTurnover);
     }
+
+    // 退款serviceOrder
+//    export const serviceOrder = (orderId) => request.post(`/Order/serviceOrder?orderId=${orderId}`)
+    @PostMapping("/serviceOrder")
+    @Operation(summary = "退款")
+    public Result serviceOrder(@Param("orderId") String orderId) {
+        log.info("退款");
+        return orderService.serviceOrder(orderId);
+    }
 }
 
 

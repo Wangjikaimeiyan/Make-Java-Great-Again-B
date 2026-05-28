@@ -230,6 +230,38 @@ public class OrderServiceImpl implements OrderService {
 //        最后删除未支付订单
         orderMapper.clearNotPayOrder();
     }
+
+//    退单订单
+//    退单订单
+@Override
+@Transactional
+public Result serviceOrder(String orderId) {
+    log.info("售后退单，orderId: {}", orderId);
+    // 1. 原子更新订单状态：从“已完成”变为“已退单”（需在Mapper中实现）
+    int flag = orderMapper.refundOrder(orderId);
+    if (flag != 1) {
+        log.info("退单失败，订单状态不正确或已被修改");
+        return Result.error("退单失败，订单状态不正确");
+    }
+
+    // 2. 查询订单详情，回退销量
+    MangerOrderDto mangerOrderDto = orderMapper.queryOrderById(orderId);
+    if (mangerOrderDto != null) {
+        mangerOrderDto.setDishesDtos(orderMapper.selectDishesByOrderIds(orderId));
+        for (OrderDishesDto orderDishesDto : mangerOrderDto.getDishesDtos()) {
+            // 查询当前总销量
+            Integer currentSales = orderMapper.selectSalesByDishName(orderDishesDto.getDishId());
+            int newSales = currentSales - orderDishesDto.getDishNum();
+            // 构造更新对象
+            DishesSales dishesSales = new DishesSales();
+            dishesSales.setDishId(orderDishesDto.getDishId());
+            dishesSales.setName(orderDishesDto.getDishName());
+            dishesSales.setSales(newSales);
+            orderMapper.updateSales(dishesSales);
+        }
+    }
+    return Result.success("退单成功，销量已回退");
+}
 }
 
 

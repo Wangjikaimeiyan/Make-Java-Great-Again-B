@@ -73,4 +73,8 @@ public interface OrderMapper {
 //    删除未支付订单的详情
     @Delete("delete from `order_details` where order_id=#{orderId}")
     void deleteNotPayOrderDishes(String orderId);
+
+//    退单
+    @Update("update `orders` set Status=4 where order_id= #{orderId} AND Status='3'")
+    int refundOrder(String orderId);
 }
