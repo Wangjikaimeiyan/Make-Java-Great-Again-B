@@ -36,20 +36,20 @@ spring:
       chat:
         enabled: true
         options:
-          model: deepseek-chat       # 不要用 deepseek-reasoner，那个会深度思考太慢
+          model: deepseek-chat
           temperature: 0.7
 mybatis:
   configuration:
     #驼峰命名
     map-underscore-to-camel-case: true
     #    显示sql
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+#    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
 
 
 #日志
 logging:
   level:
-    org.springframework.jdbc.support.JdbcTransactionManager: debug
+    org.springframework.jdbc.support.JdbcTransactionManager: error
 
 #阿里云OSS
 aliyun:
