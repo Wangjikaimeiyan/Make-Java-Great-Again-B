@@ -1,16 +1,21 @@
 package com.example.Controller.WxApp;
 
+import com.alibaba.fastjson.JSON;
 import com.example.Pojo.OrderSubmitDTO;
 import com.example.Pojo.Result;
 import com.example.Service.Manage.StatueService;
 import com.example.Service.WxApp.WxOrder;
 import com.example.Utils.JwtUtils;
+import com.example.WebSocket.WebSocketServer;
 import io.jsonwebtoken.Claims;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.HashMap;
+import java.util.Map;
 
 //微信订单管理接口
 @Tag(name = "微信订单管理接口")
@@ -22,6 +27,8 @@ public class WxOrderController {
     private WxOrder wxOrder;
     @Autowired
     private StatueService statueService;
+    @Autowired
+    private WebSocketServer webSocketServer;
 
     //    下单逻辑
     @PostMapping("/Order")
@@ -131,6 +138,18 @@ public class WxOrderController {
     public Result toPay(@RequestBody String orderId) {
         log.info("用户支付接口{}", orderId);
         Result result = wxOrder.toPay(orderId);
+//        TODO：订单支付成功，发送消息给管理员 type 1 订单支付成功 2 订单取消成功  order Id 订单id content 订单内容
+        if (result.getCode() == 1) {
+            log.info("订单支付成功，发送消息给管理员");
+            Map<String, String> map = new HashMap<>();
+            map.put("type", "1");
+            map.put("orderId", orderId);
+            map.put("content", "用户已支付，请及时处理");
+            String json = JSON.toJSONString(map);
+            webSocketServer.sendToAllClient(json);
+        } else {
+            log.info("数据库出现问题，发送消息给管理员");
+        }
         return result;
     }
 //    "/WxUser/cancelOrder",
@@ -139,6 +158,17 @@ public class WxOrderController {
     @Tag(name = "取消订单接口")
     public Result cancelOrder(@RequestBody String orderId) {
         log.info("取消订单接口{}", orderId);
-        return wxOrder.cancelOrder(orderId);
+        Result result = wxOrder.cancelOrder(orderId);
+//        TODO：订单取消成功，发送消息给管理员
+        if (result.getCode() == 1) {
+            log.info("订单取消成功，发送消息给管理员");
+            Map<String, String> map = new HashMap<>();
+            map.put("type", "2");
+            map.put("orderId", orderId);
+            map.put("content", "用户已取消订单");
+        } else {
+            log.info("数据库出现问题");
+        }
+        return result;
     }
 }

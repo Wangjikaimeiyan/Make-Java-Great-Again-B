@@ -125,8 +125,6 @@ public class OrderServiceImpl implements OrderService {
         // 直接原子更新，不用先查状态！
         int flag = orderMapper.rejectOrder(orderId);
         if (flag == 1) {
-//        TODO 回撤销量
-//            首先查询订单的菜品 OrderSubmitDTO
             MangerOrderDto mangerOrderDto = orderMapper.queryOrderById(orderId);
             if (mangerOrderDto != null) {
 //            查询订单的菜品

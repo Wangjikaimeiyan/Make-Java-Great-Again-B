@@ -76,7 +76,6 @@ public class WxOrderImpl implements WxOrder {
         wxOrderMapper.insertOrder(order);
         log.info("插入订单详情");
         wxOrderMapper.insertOrderDetails(details);
-//        TODO:稍后改为Result，
         return Result.success();
     }
 
@@ -164,7 +163,6 @@ public class WxOrderImpl implements WxOrder {
         // 直接原子更新，不用先查状态！
         int flag = wxOrderMapper.rejectOrder(orderId);
         if (flag == 1) {
-//        TODO 回撤销量
 //            首先查询订单的菜品 OrderSubmitDTO
             MangerOrderDto mangerOrderDto = wxOrderMapper.queryOrderById(orderId);
             if (mangerOrderDto != null) {
