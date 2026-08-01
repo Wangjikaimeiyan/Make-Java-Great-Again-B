@@ -1,9 +1,11 @@
 package com.example.Service.WxApp.Impl;
 
+import com.alibaba.fastjson.JSON;
 import com.example.Mapper.WxApp.WxOrderMapper;
 import com.example.Pojo.*;
 import com.example.Service.WxApp.AlldishesService;
 import com.example.Service.WxApp.WxOrder;
+import com.example.WebSocket.WebSocketServer;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -13,6 +15,7 @@ import org.springframework.transaction.interceptor.TransactionAspectSupport;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
@@ -23,6 +26,8 @@ public class WxOrderImpl implements WxOrder {
     private AlldishesService alldishesService;
     @Autowired
     private WxOrderMapper wxOrderMapper;
+    @Autowired
+    private WebSocketServer webSocketServer;
     @Override
     @Transactional//事务
     public Result order(OrderSubmitDTO dto) {
@@ -76,6 +81,12 @@ public class WxOrderImpl implements WxOrder {
         wxOrderMapper.insertOrder(order);
         log.info("插入订单详情");
         wxOrderMapper.insertOrderDetails(details);
+        //         TODO：订单支付成功，发送消息给管理员 有新用户订单，注意查收订单  JSON{type,orderId,content}
+        Map map = new HashMap<>();
+        map.put("type", "1");//1,订单支付成功,2,客户催单,3,订单取消
+        map.put("orderId", orderId);
+        map.put("content", "新订单，注意查收订单");
+        webSocketServer.sendToAllClient(JSON.toJSONString(map));
         return Result.success();
     }
 

@@ -18,7 +18,7 @@ import java.util.Map;
  * WebSocket服务
  */
 @Component
-@ServerEndpoint("/ws/{sid}")
+@ServerEndpoint("/ws/{sid}")//监听的url，监听的url为/ws/{sid}
 public class WebSocketServer {
 
     //存放会话对象
@@ -40,7 +40,7 @@ public class WebSocketServer {
      */
     @OnMessage
     public void onMessage(String message, @PathParam("sid") String sid) {
-        System.out.println("收到来自客户端：" + sid + "的信息:" + message);
+        System.out.println("收到来自客户端：" + sid + ":" + message);
     }
 
     /**
