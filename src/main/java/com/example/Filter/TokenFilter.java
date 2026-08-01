@@ -12,15 +12,52 @@ import lombok.extern.slf4j.Slf4j;
 import java.io.IOException;
 
 @Slf4j
-//@WebFilter(value = "/*",asyncSupported = true)/* 拦截所有请求 */
+@WebFilter(value = "/*",asyncSupported = true)/* 拦截所有请求 */
 public class TokenFilter implements Filter {
     //    拦截请求, 处理业务逻辑
     @Override
     public void doFilter(ServletRequest/* 请求*/ servletRequest, ServletResponse/* 响应*/ servletResponse, FilterChain/* 过滤器链*/ filterChain) throws IOException, ServletException {
         HttpServletRequest request = (HttpServletRequest) servletRequest;
         HttpServletResponse response = (HttpServletResponse) servletResponse;/* 强转 */
-//        获取请求路径
+        //        获取请求路径
         String requestURI = request.getRequestURI();
+//        ===================================================================================================
+        String upgrade = request.getHeader("Upgrade");
+        boolean isWsHandshake = "websocket".equalsIgnoreCase(upgrade);
+        if(isWsHandshake){
+            log.info("识别到WebSocket握手请求");
+            String[] pathArr = requestURI.split("/");
+            String token = pathArr[pathArr.length - 1];
+
+            if (token == null || token.isEmpty()) {
+                log.info("ws握手token为空，拦截");
+                response.setStatus(401);
+                return;
+            }
+            try {
+                Claims claims = JwtUtils.parseJWT(token);
+                Integer empId = claims.get("id", Integer.class);
+                String openid = claims.get("openid", String.class);
+                if (empId != null) {
+                    CurrentHolder.setCurrentId(empId);
+                } else if (openid != null) {
+                    CurrentHolder.setCurrentId(0);
+                } else {
+                    log.info("ws令牌信息异常");
+                    response.setStatus(401);
+                    return;
+                }
+            } catch (Exception e) {
+                log.info("ws握手令牌校验失败",e);
+                response.setStatus(401);
+                return;
+            }
+            filterChain.doFilter(request, response);
+            // 【重中之重】不要写 CurrentHolder.remove();
+            return;
+        }
+
+//        ===================================================================================================
 //        ======================放行白名单======================
 //        ======================放行白名单======================
 //        ======================放行白名单======================
