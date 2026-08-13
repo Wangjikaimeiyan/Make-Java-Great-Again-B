@@ -7,6 +7,8 @@ import com.example.Service.Manage.OrderService;
 import io.lettuce.core.dynamic.annotation.Param;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -135,6 +137,19 @@ public class OrderController {
     public Result serviceOrder(@Param("orderId") String orderId) {
         log.info("退款");
         return orderService.serviceOrder(orderId);
+    }
+
+//    数据统计，返回excel文件
+    @GetMapping("/getExcel")
+    @Operation(summary = "数据统计")
+    public void getExcel(HttpServletResponse response) {
+        log.info("数据统计");
+//        通过IO流返回excel文件
+        try {
+          orderService.getExcel(response);
+        } catch (Exception e) {
+          throw new RuntimeException("数据统计失败", e);
+        }
     }
 }
 

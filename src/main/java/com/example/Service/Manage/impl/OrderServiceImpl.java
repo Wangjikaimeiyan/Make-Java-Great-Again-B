@@ -5,11 +5,21 @@ import com.example.Pojo.*;
 import com.example.Service.Manage.OrderService;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import jakarta.servlet.ServletOutputStream;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.xssf.usermodel.XSSFRow;
+import org.apache.poi.xssf.usermodel.XSSFSheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -260,6 +270,74 @@ public Result serviceOrder(String orderId) {
     }
     return Result.success("退单成功，销量已回退");
 }
+
+//    数据统计  导出excel
+    @Override
+    public void getExcel(HttpServletResponse response) {
+        log.info("数据统计");
+        //   查询数据库
+//        查询当日营业额，总营业额
+        BigDecimal todayTurnover = orderMapper.queryTodayTurnover(LocalDateTime.now().withHour(0).withMinute(0).withSecond(0).withNano(0)
+                ,LocalDateTime.now().withHour(0).withMinute(0).withSecond(0).withNano(0).plusDays(1));
+        BigDecimal allTurnover = orderMapper.queryAllTurnover();
+//        查询所有订单
+        List<MangerOrderDto> mangerOrderDtos = orderMapper.allOrder();
+
+        //   写入excel
+        InputStream in = this.getClass().getClassLoader().getResourceAsStream("static/OrderImport.xlsx");
+        try {
+            XSSFWorkbook workbook = new XSSFWorkbook(in);
+            // 1. 注意大小写：Excel默认是 "Sheet1"（首字母大写），建议改成 getSheetAt(0) 更安全
+            XSSFSheet sheet = workbook.getSheetAt(0);
+            if (sheet == null) {
+                sheet = workbook.createSheet("Sheet1");
+            }
+
+            // --- 辅助方法：获取或创建行（避免行不存在返回null） ---
+            java.util.function.BiFunction<XSSFSheet, Integer, XSSFRow> getOrCreateRow = (s, r) -> {
+                XSSFRow row = s.getRow(r);
+                return row != null ? row : s.createRow(r);
+            };
+
+            // --- 写入固定位置（第1行）---
+            XSSFRow row1 = getOrCreateRow.apply(sheet, 1);
+            row1.getCell(1, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK).setCellValue(todayTurnover.doubleValue());
+            row1.getCell(3, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK).setCellValue(allTurnover.doubleValue());
+
+            // --- 循环写入数据（从第4行开始）---
+            for (int i = 0; i < mangerOrderDtos.size(); i++) {
+                int rowIndex = i + 4;
+                XSSFRow row = getOrCreateRow.apply(sheet, rowIndex); // 确保行存在
+
+                // 获取单元格时指定策略：没有就创建（确保不为null）
+                row.getCell(0, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK).setCellValue(mangerOrderDtos.get(i).getNickName());
+                row.getCell(1, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK).setCellValue(mangerOrderDtos.get(i).getOrderId());
+                row.getCell(2, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK).setCellValue(mangerOrderDtos.get(i).getOrderTime());
+                row.getCell(3, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK).setCellValue(mangerOrderDtos.get(i).getTotalPrice().doubleValue());
+
+                // 状态转换
+                String statusText;
+                switch (mangerOrderDtos.get(i).getStatus()) {
+                    case "0": statusText = "未支付"; break;
+                    case "1": statusText = "未接单"; break;
+                    case "5": statusText = "进行中"; break;
+                    case "3": statusText = "完成"; break;
+                    case "4": statusText = "客户取消"; break;
+                    default: statusText = "未知状态"; break;
+                }
+                row.getCell(4, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK).setCellValue(statusText);
+                row.getCell(5, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK).setCellValue(mangerOrderDtos.get(i).getRemark());
+            }
+
+            // 输出到浏览器
+            ServletOutputStream out = response.getOutputStream();
+            workbook.write(out);
+            out.close();
+            workbook.close();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }
 
 

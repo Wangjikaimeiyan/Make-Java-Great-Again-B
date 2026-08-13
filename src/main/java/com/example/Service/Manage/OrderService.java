@@ -1,6 +1,7 @@
 package com.example.Service.Manage;
 
 import com.example.Pojo.*;
+import jakarta.servlet.http.HttpServletResponse;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -31,4 +32,6 @@ public interface OrderService {
     void clearNotPayOrder();
 
     Result serviceOrder(String orderId);
+
+    void getExcel(HttpServletResponse response);
 }
