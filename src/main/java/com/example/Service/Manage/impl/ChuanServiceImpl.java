@@ -86,12 +86,12 @@ public class ChuanServiceImpl implements ChuanService {
                 .user(question)
                 .stream()
                 //封装Event对象
-                .chatResponse()
+                .chatResponse() // 获取聊天响应
                 .map(chatResponse -> {
                     var text = chatResponse.getResult().getOutput().getText();
                     return ChatEvent.builder()
                             .eventDate(text)
-                            .eventType(1)   
+                            .eventType(1)
                             .build();
                 })
                 .concatWith(Flux.just(ChatEvent.builder()
