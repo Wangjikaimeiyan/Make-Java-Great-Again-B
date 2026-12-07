@@ -1,5 +1,6 @@
 package com.example.Controller.Manage;
 
+import com.example.Pojo.ChatEvent;
 import com.example.Pojo.Dish;
 import com.example.Pojo.Result;
 import com.example.Service.Manage.ChuanService;
@@ -7,10 +8,12 @@ import com.example.Utils.AliyunOSSOperator;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.MediaType;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
+import reactor.core.publisher.Flux;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -36,14 +39,26 @@ public class ChuanController {
         return Result.success(dishes);
     }
 //     Ai分析菜品
-    @PostMapping(value = "/ai/chat",produces = "text/event-stream;charset=UTF-8")
-    @Operation(summary = "Ai分析菜品")
-    public SseEmitter aiChat(String question) {
-        log.info("Ai分析菜品");
-        SseEmitter sseEmitter = new SseEmitter(60000L);
-        chuanService.aiChat(question,sseEmitter);
-        return sseEmitter;
+//    @PostMapping(value = "/ai/chat",produces = "text/event-stream;charset=UTF-8")
+//    @Operation(summary = "Ai分析菜品")
+//    public SseEmitter aiChat(String question) {
+//        log.info("Ai分析菜品");
+//        SseEmitter sseEmitter = new SseEmitter(60000L);
+//        chuanService.aiChat(question,sseEmitter);
+//        return sseEmitter;
+//    }
+
+//    AI分析菜品
+    @PostMapping(value = "/ai/chat" , produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    @Operation(summary = "AI分析菜品")
+    public Flux<ChatEvent> aiChat(String question) {
+        log.info("AI分析菜品");
+        return chuanService.aiChat(question);
     }
+
+
+
+
 //    查询单个菜品
     @GetMapping("/dish/{id}")
     @Operation(summary = "查询单个菜品")
