@@ -50,4 +50,7 @@ public interface ChuanMapper {
     @Insert("INSERT INTO dish_sale(dish_id,sale_count) VALUES(#{id},#{count})")
     void addSaleCount(@Param("id") Integer id, @Param("count") Integer count);
 
+//    修改菜品价格
+    @Update("UPDATE dish SET price = #{price} WHERE id = #{id}")
+    void updateDishPrice(Integer id, BigDecimal price);
 }

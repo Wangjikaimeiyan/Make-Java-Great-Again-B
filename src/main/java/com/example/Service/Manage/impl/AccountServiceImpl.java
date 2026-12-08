@@ -33,6 +33,20 @@ public class AccountServiceImpl implements AccountService {
         }
         return null;
     }
+
+    /**
+     * 验证账号密码
+     * @param account
+     * @param password
+     * @return
+     */
+    @Override
+    public boolean verifyAccount(String account, String password) {
+        Account account1 = accountMapper.verifyAccount(account, password);
+        return account1 != null;
+    }
+
+
 }
 
 
