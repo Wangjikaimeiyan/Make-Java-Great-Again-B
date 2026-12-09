@@ -33,6 +33,14 @@ public class ChuanServiceImpl implements ChuanService {
     @Autowired
     private AiPrompt aiPrompt;
 
+
+    // 创建RAG增强，目前未使用
+//    var qaAdvisor = QuestionAnswerAdvisor.builder(this.vectorStore)
+//            .searchRequest(SearchRequest.builder().similarityThreshold(0.6d) // 相似度阈值
+//            .topK(6)// 返回的文档数量
+//            .build())
+//            .build();
+
     //  查询全部川菜
     @Override
     public List<Dish> searchAllDishes() {
@@ -83,6 +91,7 @@ public class ChuanServiceImpl implements ChuanService {
         return chatClient.prompt()
 //                提示词
                 .system(aiPrompt.getPrompt())
+//                .advisors(qaAdvisor)//可以在这里添加RAG
                 .user(question)
                 .stream()
                 //封装Event对象
