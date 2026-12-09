@@ -11,7 +11,7 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class AiConfig {
     @Bean
-    public ChatClient chatClient(ChatClient.Builder builder, Advisor advisor, ChatClient.Builder chatClientBuilder,
+    public ChatClient chatClient(Advisor advisor, ChatClient.Builder chatClientBuilder,
                                  DishTools dishTools/* 菜品工具 */, AccountVerification accountVerification
                                  ) {
         return chatClientBuilder

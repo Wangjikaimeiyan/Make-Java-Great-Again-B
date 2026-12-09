@@ -180,6 +180,30 @@
             <artifactId>spring-boot-starter-websocket</artifactId>
         </dependency>
 
+<!--        Es，向量存储-->
+        <dependency>
+<!--            处理请求时自动检索向量库，实现 RAG-->
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-advisors-vector-store</artifactId>
+        </dependency>
+        <dependency>
+<!--            万能转换器，用于将Elasticsearch的向量数据转换为Spring AI的向量数据，也可以用于其他向量数据的转换-->
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-vector-store-elasticsearch</artifactId>
+<!--            <exclusions>-->
+<!--                <exclusion>-->
+<!--                    <groupId>co.elastic.clients</groupId>-->
+<!--                    <artifactId>elasticsearch-java</artifactId>-->
+<!--                </exclusion>-->
+<!--            </exclusions>-->
+        </dependency>
+<!--        <dependency>-->
+<!--&lt;!&ndash;            类似于JDBC&ndash;&gt;-->
+<!--            <groupId>co.elastic.clients</groupId>-->
+<!--            <artifactId>elasticsearch-java</artifactId>-->
+<!--            <version>8.15.5</version>-->
+<!--        </dependency>-->
+
     </dependencies>
 
     <build>

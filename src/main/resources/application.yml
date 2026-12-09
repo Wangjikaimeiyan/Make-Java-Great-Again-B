@@ -1,4 +1,7 @@
 spring:
+#  elasticsearch:配置（向量库）
+  elasticsearch:
+    uris: http://192.168.150.101:19200 # Elasticsearch URI
 #  redis数据库配置
   data:
     redis:
@@ -32,14 +35,28 @@ spring:
   ai:
     openai:
       base-url: https://api.deepseek.com
+#      base-url: https://llm-r39r91b20p58zak7.cn-beijing.maas.aliyuncs.com/compatible-mode
 #      base-url: http://localhost:11434
       api-key: ${DEEPSEEK_API_KEY}
+#      api-key: sk-5ecfe99fd5af4a78a5bbda7f95b02872
       chat:
         enabled: true
         options:
           model: deepseek-chat
+#          model: qwen2.5-1.5b-instruct
+#          model: qwen4-35b-a3b
 #          model: deepseek-r1:8b
+#          model: aleshribar3/deepseek-r1-tool-calling:8b   # 关键修改
           temperature: 0.7
+      embedding:
+        enabled: true
+        options:
+          model: text-embedding-v3
+          dimensions: 1024
+    vectorstore: # 向量数据库配置
+      elasticsearch: # Elasticsearch 配置
+        initialize-schema: true # 初始化向量数据库模式
+        dimensions: 1024 # 向量维度
 mybatis:
   configuration:
     #驼峰命名
