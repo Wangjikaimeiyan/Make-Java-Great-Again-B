@@ -10,8 +10,10 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class AiConfig {
+
+//    deepseekChat
     @Bean
-    public ChatClient chatClient(Advisor advisor, ChatClient.Builder chatClientBuilder,
+    public ChatClient deepseekClient(Advisor advisor, ChatClient.Builder chatClientBuilder,
                                  DishTools dishTools/* 菜品工具 */, AccountVerification accountVerification
                                  ) {
         return chatClientBuilder
@@ -27,4 +29,12 @@ public class AiConfig {
     public Advisor advisor() { // ChatClient builder
         return new SimpleLoggerAdvisor();
     }
+
+//    继续创建一个embedding的模型，用于操作向量库
+//    @Bean
+//    public ChatClient embeddingClient() {
+//        return new ChatClient.Builder()
+//                .baseUrl("http://localhost:8080")
+//                .build();
+//    }
 }

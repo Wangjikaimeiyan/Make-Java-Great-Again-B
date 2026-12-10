@@ -34,12 +34,13 @@ spring:
 #        model: deepseek-r1:8b
   ai:
     openai:
-      base-url: https://api.deepseek.com
+      api-key: unused-placeholder #由于springai默认需要给Audio，Text等所有模型一个api-key，所以这里先占位，以绕过非空验证
 #      base-url: https://llm-r39r91b20p58zak7.cn-beijing.maas.aliyuncs.com/compatible-mode
 #      base-url: http://localhost:11434
-      api-key: ${DEEPSEEK_API_KEY}
 #      api-key: sk-5ecfe99fd5af4a78a5bbda7f95b02872
       chat:
+        base-url: https://api.deepseek.com
+        api-key: ${DEEPSEEK_API_KEY}
         enabled: true
         options:
           model: deepseek-chat
@@ -49,6 +50,8 @@ spring:
 #          model: aleshribar3/deepseek-r1-tool-calling:8b   # 关键修改
           temperature: 0.7
       embedding:
+        base-url: https://llm-r39r91b20p58zak7.cn-beijing.maas.aliyuncs.com/compatible-mode
+        api-key: sk-5ecfe99fd5af4a78a5bbda7f95b02872
         enabled: true
         options:
           model: text-embedding-v3
